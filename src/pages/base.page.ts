@@ -95,9 +95,79 @@ export abstract class BasePage {
         return result;
     }
 
-    // ==================== LOGGING & REPORTING UTILITIES ====================
+    // ==================== SEARCH FUNCTIONALITY ====================
 
     /**
+     * Fill 'Search for Products, Brands and More' field with 'Iphone 17'.
+     */
+    async fillSearchField(): Promise<void> {
+        this.logger.info("Fill 'Search for Products, Brands and More' field with 'Iphone 17'");
+        const searchField = this.page.getByRole('textbox', { name: 'Search for Products, Brands' });
+        await searchField.fill('Iphone 17');
+    }
+
+    /**
+     * Press the 'Enter' key to submit the search.
+     */
+    async pressEnterKey(): Promise<void> {
+        this.logger.info("Press 'Enter' key");
+        await this.page.keyboard.press('Enter');
+    }
+
+    /**
+     * Click on the 'Apple iPhone 17 (Sage, 256 GB)' link.
+     */
+    async clickIphone17Link(): Promise<void> {
+        this.logger.info("Click 'Apple iPhone 17 (Sage, 256 GB)' link");
+        const iphoneLink = this.page.getByRole('link', { name: 'Apple iPhone 17 (Sage, 256 GB' });
+        await iphoneLink.click();
+    }
+
+    /**
+     * Navigate to the product details page.
+     */
+    async navigateToProductDetails(): Promise<void> {
+        this.logger.info("Navigate to the product details page");
+        await this.page.goto('https://www.flipkart.com/apple-iphone-17-sage-256-gb/p/itmcfa57eff7729c?pid=MOBHFN6YNAG4ZTHS&lid=LSTMOBHFN6YNAG4ZTHSWUQQUI&marketplace=FLIPKART&q=Iphone+17&store=tyy%2F4io&srno=s_1_3&otracker=search&otracker1=search&fm=organic&iid=db778b1b-a7c1-426c-8387-316cec8cf2e8.MOBHFN6YNAG4ZTHS.SEARCH&ppt=hp&ppn=homepage&ssid=8p0zzdfjgw0000001779693063554&qH=d551af8cc25073b3&ov_redirect=true');
+    }
+
+    // ==================== SEARCH FUNCTIONALITY ====================
+
+    /**
+     * Fill 'Search for Products, Brands and More' field with 'Iphone 17'.
+     */
+    async fillSearchField(): Promise<void> {
+        this.logger.info("Fill 'Search for Products, Brands and More' field with 'Iphone 17'");
+        const searchField = this.page.getByRole('textbox', { name: 'Search for Products, Brands' });
+        await searchField.fill('Iphone 17');
+    }
+
+    /**
+     * Press the 'Enter' key to submit the search.
+     */
+    async pressEnterKey(): Promise<void> {
+        this.logger.info("Press 'Enter' key");
+        await this.page.keyboard.press('Enter');
+    }
+
+    /**
+     * Click on the 'Apple iPhone 17 (Sage, 256 GB)' link.
+     */
+    async clickIphone17Link(): Promise<void> {
+        this.logger.info("Click 'Apple iPhone 17 (Sage, 256 GB)' link");
+        const iphoneLink = this.page.getByRole('link', { name: 'Apple iPhone 17 (Sage, 256 GB' });
+        await iphoneLink.click();
+    }
+
+    /**
+     * Navigate to the product details page.
+     */
+    async navigateToProductDetails(): Promise<void> {
+        this.logger.info("Navigate to the product details page");
+        await this.page.goto('https://www.flipkart.com/apple-iphone-17-sage-256-gb/p/itmcfa57eff7729c?pid=MOBHFN6YNAG4ZTHS&lid=LSTMOBHFN6YNAG4ZTHSWUQQUI&marketplace=FLIPKART&q=Iphone+17&store=tyy%2F4io&srno=s_1_3&otracker=search&otracker1=search&fm=organic&iid=db778b1b-a7c1-426c-8387-316cec8cf2e8.MOBHFN6YNAG4ZTHS.SEARCH&ppt=hp&ppn=homepage&ssid=8p0zzdfjgw0000001779693063554&qH=d551af8cc25073b3&ov_redirect=true');
+    }
+
+    // ==================== LOGGING & REPORTING UTILITIES ====================
      * Log step with Allure reporting
      */
     protected logStep(message: string): void {
